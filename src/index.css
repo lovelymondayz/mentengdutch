@@ -1,132 +1,94 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/young-serif/latin-400.css";
 
+/* Tokens: see DESIGN.md. The Tailwind palette is reset so only these exist. */
 @theme {
-  /* Jakarta Munch - Bright Warm Palette */
-  --color-bg: #F5F2EB;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F0EDE6;
-  --color-amber: #ED3F1C;
-  --color-amber-light: #C24797;
-  --color-sage: #dfe7b4;
-  --color-cream: #2f2f2f;
-  --color-muted: #6B6B6B;
-  --color-border: #E0DCD4;
-  --color-border-light: #D4D0C8;
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Font */
-  --font-space: "Space Grotesk", sans-serif;
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F4F4F2;
+  --color-border: #DEDEDA;
+  --color-border-strong: #8A8A85;
+
+  --color-text: #1C1C1A;
+  --color-text-muted: #5A5A56;
+
+  --color-primary: #050505;
+  --color-primary-hover: #333331;
+  --color-primary-active: #4A4A47;
+  --color-primary-subtle: #EDEDEA;
+
+  /* The menu board: the logo's ink as a surface */
+  --color-board: #050505;
+  --color-board-line: #454542;
+  --color-on-board: #FFFFFF;
+  --color-on-board-muted: #C6C6C1;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.05;
+
+  --transition-duration-fast: 120ms;
+  --transition-duration-base: 200ms;
 }
 
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    font-family: var(--font-space);
     background-color: var(--color-bg);
-    color: var(--color-cream);
-    margin: 0;
-    padding: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 
   ::selection {
-    background-color: var(--color-amber);
-    color: #FFFFFF;
+    background-color: var(--color-primary);
+    color: var(--color-on-board);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .on-board :focus-visible {
+    outline-color: var(--color-on-board);
   }
 }
 
 @layer components {
-  /* Grain overlay - lightened for bright theme */
-  .grain-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.02;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  }
-
-  /* Fade-up animation */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: fadeUp 0.8s ease-out forwards;
-  }
-
-  .fade-up-delay-1 {
-    animation-delay: 0.1s;
-  }
-
-  .fade-up-delay-2 {
-    animation-delay: 0.2s;
-  }
-
-  .fade-up-delay-3 {
-    animation-delay: 0.3s;
-  }
-
-  .fade-up-delay-4 {
-    animation-delay: 0.4s;
+  /* Dotted line between a dish and its price */
+  .leader {
+    flex: 1 1 1rem;
+    min-width: 1rem;
+    border-bottom: 2px dotted var(--color-board-line);
+    transform: translateY(-0.25rem);
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Utility classes */
-@layer utilities {
-  .text-amber {
-    color: var(--color-amber);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .text-amber-light {
-    color: var(--color-amber-light);
-  }
-
-  .text-sage {
-    color: var(--color-sage);
-  }
-
-  .text-muted {
-    color: var(--color-muted);
-  }
-
-  .bg-surface {
-    background-color: var(--color-surface);
-  }
-
-  .bg-surface-alt {
-    background-color: var(--color-surface-alt);
-  }
-
-  .bg-sage {
-    background-color: var(--color-sage);
-  }
-
-  .bg-amber {
-    background-color: var(--color-amber);
-  }
-
-  .border-custom {
-    border-color: var(--color-border);
-  }
-
-  .border-custom-light {
-    border-color: var(--color-border-light);
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

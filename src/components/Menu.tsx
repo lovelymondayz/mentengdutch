@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 interface MenuItem {
   name: string
   description: string
@@ -7,7 +5,7 @@ interface MenuItem {
   image: string
 }
 
-const tabs = [
+const groups = [
   { id: 'bowls', label: 'Bami & Rijst' },
   { id: 'signature', label: 'Specialiteiten' },
   { id: 'desserts', label: 'Drinks & Desserts' },
@@ -89,63 +87,41 @@ const menuData: Record<string, MenuItem[]> = {
 }
 
 export default function Menu() {
-  const [activeTab, setActiveTab] = useState<string>('bowls')
-
   return (
-    <section id="menu" className="py-20 md:py-32 px-6 md:px-8 fade-up">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-amber text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-            Onze Gerechten
-          </p>
-          <h2 className="text-cream text-[32px] md:text-[48px] font-bold leading-tight">
-            Het Menu
-          </h2>
+    <section id="menu" className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16">
+      <div className="on-board rounded-xl bg-board px-4 py-8 text-on-board md:px-10 md:py-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-board-line pb-6">
+          <h2 className="font-display text-4xl md:text-display">Het Menu</h2>
+          <p className="text-base text-on-board-muted">Onze Gerechten</p>
         </div>
 
-        {/* Pill tabs */}
-        <div className="flex justify-center mb-16">
-          <div className="inline-flex bg-surface border border-border rounded-full p-1">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-200 ${
-                  activeTab === tab.id
-                    ? 'bg-amber text-white'
-                    : 'text-muted hover:text-cream'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Menu items — list style */}
-        <div className="space-y-6">
-          {menuData[activeTab].map((item) => (
-            <div
-              key={item.name}
-              className="flex flex-col sm:flex-row gap-6 p-6 bg-surface border border-border hover:border-amber/30 transition-colors"
-            >
-              <div className="w-full sm:w-32 h-32 flex-shrink-0 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
+        <div className="mt-8 grid gap-12 lg:grid-cols-3 lg:gap-10">
+          {groups.map((group) => (
+            <div key={group.id}>
+              <h3 className="font-display text-2xl">{group.label}</h3>
+              <div className="mt-4 flex h-24 gap-1 overflow-hidden rounded-lg md:h-40 lg:h-24">
+                {menuData[group.id].map((item) => (
+                  <img
+                    key={item.name}
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full min-w-0 flex-1 bg-board-line object-cover"
+                    loading="lazy"
+                  />
+                ))}
               </div>
-              <div className="flex-1 flex flex-col justify-center">
-                <div className="flex justify-between items-baseline mb-2">
-                  <h3 className="text-cream text-lg font-bold">{item.name}</h3>
-                  <span className="text-amber font-bold text-lg">{item.price}</span>
-                </div>
-                <p className="text-muted text-sm leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+              <ul className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-1">
+                {menuData[group.id].map((item) => (
+                  <li key={item.name}>
+                    <div className="flex items-baseline gap-2">
+                      <h4 className="text-lg font-semibold">{item.name}</h4>
+                      <span className="leader" aria-hidden="true" />
+                      <span className="font-display text-xl tabular-nums">{item.price}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-on-board-muted">{item.description}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

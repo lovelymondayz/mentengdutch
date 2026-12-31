@@ -1,3 +1,7 @@
+import { useState } from 'react'
+import { Play } from 'lucide-react'
+import SectionTitle from './SectionTitle'
+
 const videos = [
   {
     id: '83owJ0fp3lc',
@@ -11,54 +15,51 @@ const videos = [
   },
 ]
 
-export default function Videos() {
-  return (
-    <section className="py-20 md:py-32 px-6 md:px-8 bg-surface fade-up">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-amber text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-            Video
-          </p>
-          <h2 className="text-cream text-[28px] md:text-[40px] font-bold leading-tight">
-            Bekijk Ons
-          </h2>
-        </div>
+// Stable reference, so focus moves only when a player mounts
+const focusOnMount = (el: HTMLIFrameElement | null) => el?.focus()
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {videos.map((video, i) => (
-            <div
-              key={i}
-              className="group cursor-pointer"
-              onClick={() => {
-                const el = document.getElementById(`video-${i}`)
-                if (el) {
-                  el.innerHTML = `<iframe src="https://www.youtube.com/embed/${video.id}?autoplay=1" class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
-                }
-              }}
-            >
-              <div
-                id={`video-${i}`}
-                className="relative w-full aspect-video overflow-hidden bg-surface-alt border border-border mb-4"
-              >
-                <img
-                  src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
-                  alt={video.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
+export default function Videos() {
+  const [playing, setPlaying] = useState<string[]>([])
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+      <SectionTitle label="Video">Bekijk Ons</SectionTitle>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        {videos.map((video) => (
+          <article key={video.id}>
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-surface-alt">
+              {playing.includes(video.id) ? (
+                <iframe
+                  ref={focusOnMount}
+                  src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
+                  title={video.title}
+                  className="absolute inset-0 size-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
                 />
-                <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-                  <div className="w-14 h-14 bg-amber rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <svg className="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <h3 className="text-cream text-base font-bold mb-1">{video.title}</h3>
-              <p className="text-muted text-sm">{video.desc}</p>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`Video afspelen: ${video.title}`}
+                  onClick={() => setPlaying((ids) => [...ids, video.id])}
+                  className="group absolute inset-0 size-full cursor-pointer rounded-xl -outline-offset-4"
+                >
+                  <img
+                    src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
+                    alt=""
+                    className="size-full object-cover"
+                    loading="lazy"
+                  />
+                  <span className="absolute bottom-4 left-4 flex size-14 items-center justify-center rounded-full border-2 border-on-board bg-primary text-on-board transition-colors duration-fast group-hover:bg-primary-hover group-active:bg-primary-active">
+                    <Play className="size-6 fill-current" strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                </button>
+              )}
             </div>
-          ))}
-        </div>
+            <h3 className="mt-4 text-lg font-semibold text-text">{video.title}</h3>
+            <p className="mt-1 max-w-prose text-sm text-text-muted">{video.desc}</p>
+          </article>
+        ))}
       </div>
     </section>
   )

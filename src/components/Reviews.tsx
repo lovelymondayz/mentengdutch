@@ -1,3 +1,6 @@
+import { Star } from 'lucide-react'
+import SectionTitle from './SectionTitle'
+
 const reviews = [
   {
     name: 'Marieke van der Berg',
@@ -18,37 +21,22 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="py-20 md:py-32 px-6 md:px-8 bg-[#E8E3DA] fade-up">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-amber text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-            Gastenreviews
-          </p>
-          <h2 className="text-cream text-[28px] md:text-[40px] font-bold leading-tight">
-            Onze Gasten Zeggen
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((review) => (
-            <div
-              key={review.name}
-              className="p-8 bg-bg border border-border"
-            >
-              <div className="flex gap-1 mb-4">
-                {Array.from({ length: review.rating }).map((_, i) => (
-                  <span key={i} className="text-amber text-lg">★</span>
-                ))}
-              </div>
-              <p className="text-muted text-sm leading-relaxed mb-6">
-                "{review.text}"
-              </p>
-              <p className="text-cream text-sm font-bold">
-                — {review.name}
-              </p>
+    <section id="reviews" className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+      <SectionTitle label="Gastenreviews">Onze Gasten Zeggen</SectionTitle>
+      <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-3">
+        {reviews.map((review) => (
+          <figure key={review.name} className="flex flex-col border-t-2 border-primary pt-5">
+            <div className="flex gap-1 text-primary" role="img" aria-label={`${review.rating} van 5 sterren`}>
+              {Array.from({ length: review.rating }).map((_, i) => (
+                <Star key={i} className="size-4 fill-current" strokeWidth={1.5} aria-hidden="true" />
+              ))}
             </div>
-          ))}
-        </div>
+            <blockquote className="mt-4 max-w-prose font-display text-xl text-text">
+              "{review.text}"
+            </blockquote>
+            <figcaption className="mt-4 text-sm font-semibold text-text-muted">— {review.name}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )

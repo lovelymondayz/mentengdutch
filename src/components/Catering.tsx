@@ -1,71 +1,90 @@
+import { Mail, Phone } from 'lucide-react'
+import SectionTitle from './SectionTitle'
+
+const menus = [
+  {
+    name: 'Menu 1',
+    price: 'vanaf €21,50 p.p.',
+    minimum: 'minimaal 10 personen',
+    items: [
+      'Witte rijst (of nasi goreng, bami goreng, mihoen, lontong, nasi kuning +€1)',
+      '2 soorten vlees-/kipgerechten',
+      '2 soorten groentegerechten',
+      '2 stokjes kip-/varkenssaté',
+      '1 sambal goreng telor',
+      'Atjar komkommer',
+      'Kroepoek',
+    ],
+  },
+  {
+    name: 'Menu 2',
+    price: 'vanaf €15,50 p.p.',
+    minimum: 'minimaal 15 personen',
+    items: [
+      'Witte rijst (of nasi goreng, bami goreng, mihoen, lontong, nasi kuning +€1)',
+      '1 vlees-/kipgerecht',
+      '1 groentegerecht',
+      '1 stokje kip-/varkenssaté',
+      '1 sambal goreng telor',
+      'Atjar komkommer',
+      'Kroepoek',
+    ],
+  },
+]
+
 export default function Catering() {
   return (
-    <section id="catering" className="py-20 md:py-32 px-6 md:px-8 fade-up">
-      <div className="max-w-[800px] mx-auto text-center">
-        <p className="text-amber text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-          Indonesische specialiteiten bij u thuis of op locatie
-        </p>
-        <h2 className="text-cream text-[28px] md:text-[40px] font-bold leading-tight mb-6">
-          Catering
-        </h2>
-        <p className="text-muted text-base leading-relaxed mb-10 max-w-[560px] mx-auto">
-          Bij Toko Menteng geven wij u en uw gezelschap de mogelijkheid om te genieten van authentieke Indonesische keuken bij u thuis of op uw (feest)locatie. U stelt uw gerechten zelf samen en wij zorgen ervoor dat het eten tafelklaar en warm bij u wordt afgeleverd.
-        </p>
-      </div>
-
-      {/* Menu 1 */}
-      <div className="max-w-[700px] mx-auto mb-12 bg-surface border border-border p-8 rounded-lg">
-        <div className="flex justify-between items-baseline mb-4">
-          <h3 className="text-cream text-xl font-bold">Menu 1</h3>
-          <span className="text-amber font-bold text-lg">vanaf €21,50 p.p.</span>
+    <section id="catering" className="bg-surface-alt">
+      <div className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <SectionTitle label="Indonesische specialiteiten bij u thuis of op locatie">Catering</SectionTitle>
+          </div>
+          <p className="max-w-prose text-base text-text-muted lg:col-span-7">
+            Bij Toko Menteng geven wij u en uw gezelschap de mogelijkheid om te genieten van authentieke Indonesische keuken bij u thuis of op uw (feest)locatie. U stelt uw gerechten zelf samen en wij zorgen ervoor dat het eten tafelklaar en warm bij u wordt afgeleverd.
+          </p>
         </div>
-        <p className="text-muted text-sm mb-4">minimaal 10 personen</p>
-        <ul className="space-y-2 text-muted text-sm">
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> Witte rijst (of nasi goreng, bami goreng, mihoen, lontong, nasi kuning +€1)</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 2 soorten vlees-/kipgerechten</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 2 soorten groentegerechten</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 2 stokjes kip-/varkenssaté</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 1 sambal goreng telor</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> Atjar komkommer</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> Kroepoek</li>
-        </ul>
-      </div>
 
-      {/* Menu 2 */}
-      <div className="max-w-[700px] mx-auto mb-12 bg-surface border border-border p-8 rounded-lg">
-        <div className="flex justify-between items-baseline mb-4">
-          <h3 className="text-cream text-xl font-bold">Menu 2</h3>
-          <span className="text-amber font-bold text-lg">vanaf €15,50 p.p.</span>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {menus.map((menu) => (
+            <article
+              key={menu.name}
+              className="grid grid-rows-[auto_1fr] rounded-xl border border-border bg-surface p-6 md:row-span-2 md:grid-rows-subgrid md:gap-0 md:p-8"
+            >
+              <div className="border-b border-primary pb-4">
+                <h3 className="text-lg font-semibold text-text">{menu.name}</h3>
+                <p className="mt-1 font-display text-2xl text-primary md:text-3xl">{menu.price}</p>
+                <p className="mt-1 text-sm text-text-muted">{menu.minimum}</p>
+              </div>
+              <ul className="divide-y divide-border">
+                {menu.items.map((item) => (
+                  <li key={item} className="py-3 text-sm text-text">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
-        <p className="text-muted text-sm mb-4">minimaal 15 personen</p>
-        <ul className="space-y-2 text-muted text-sm">
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> Witte rijst (of nasi goreng, bami goreng, mihoen, lontong, nasi kuning +€1)</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 1 vlees-/kipgerecht</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 1 groentegerecht</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 1 stokje kip-/varkenssaté</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> 1 sambal goreng telor</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> Atjar komkommer</li>
-          <li className="flex items-center gap-2"><span className="text-amber">•</span> Kroepoek</li>
-        </ul>
-      </div>
 
-      <div className="max-w-[800px] mx-auto text-center">
-        <p className="text-muted text-base leading-relaxed mb-8">
-          Selamat makan! 🍽️
-        </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <a
-            href="mailto:info@tokomenteng.nl?subject=Catering%20Aanvraag&body=Hallo%20Toko%20Menteng%20team%2C%0A%0AIk%20zou%20graag%20een%20catering%20offerte%20aanvragen%20voor%20mijn%20evenement.%0A%0ANaam%3A%20%0AEvenementdatum%3A%20%0AAantal%20gasten%3A%20%0ALocatie%3A%20%0ABudget%3A%20%0A%0ABedankt!"
-            className="bg-amber text-white text-base font-bold px-8 py-3.5 hover:bg-amber-light transition-colors rounded"
-          >
-            Offerte Aanvragen
-          </a>
-          <a
-            href="tel:+31703000503"
-            className="border border-border text-cream text-base font-bold px-8 py-3.5 hover:border-amber hover:text-amber transition-colors rounded"
-          >
-            Bel 070 - 300 05 03
-          </a>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+          <p className="font-display text-2xl text-primary">Selamat makan!</p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="mailto:info@tokomenteng.nl?subject=Catering%20Aanvraag&body=Hallo%20Toko%20Menteng%20team%2C%0A%0AIk%20zou%20graag%20een%20catering%20offerte%20aanvragen%20voor%20mijn%20evenement.%0A%0ANaam%3A%20%0AEvenementdatum%3A%20%0AAantal%20gasten%3A%20%0ALocatie%3A%20%0ABudget%3A%20%0A%0ABedankt!"
+              className="flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-on-board transition-colors duration-fast hover:bg-primary-hover active:bg-primary-active"
+            >
+              <Mail className="size-5" strokeWidth={1.5} aria-hidden="true" />
+              Offerte Aanvragen
+            </a>
+            <a
+              href="tel:+31703000503"
+              className="flex min-h-12 items-center gap-2 rounded-full border border-primary px-6 py-3 font-semibold text-primary transition-colors duration-fast hover:bg-primary-subtle active:bg-border"
+            >
+              <Phone className="size-5" strokeWidth={1.5} aria-hidden="true" />
+              Bel 070 - 300 05 03
+            </a>
+          </div>
         </div>
       </div>
     </section>

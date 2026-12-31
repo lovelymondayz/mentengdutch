@@ -1,59 +1,47 @@
+import SectionTitle from './SectionTitle'
+
+const phoneClass =
+  'inline-flex min-h-11 items-center font-semibold text-text underline decoration-border-strong underline-offset-4 transition-colors duration-fast hover:decoration-primary'
+
 export default function Location() {
   return (
-    <section id="location" className="py-20 md:py-32 px-6 md:px-8 fade-up">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Left: Info */}
-          <div>
-            <p className="text-amber text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-              Bezoek Ons
-            </p>
-            <h2 className="text-cream text-[28px] md:text-[40px] font-bold leading-tight mb-8">
-              Locatie & Openingstijden
-            </h2>
-
-            <div className="space-y-8">
+    <section id="location" className="bg-surface-alt">
+      <div className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+        <SectionTitle label="Bezoek Ons">Locatie & Openingstijden</SectionTitle>
+        <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col gap-8">
+            <div className="grid gap-8 sm:grid-cols-2">
               <div>
-                <h3 className="text-cream text-base font-bold mb-2">Voorburg</h3>
-                <p className="text-muted text-sm leading-relaxed">
+                <h3 className="font-display text-2xl text-primary">Voorburg</h3>
+                <p className="mt-2 text-base text-text">
                   Herenstraat 32<br />
                   2271 VZ Voorburg
                 </p>
-                <p className="text-amber text-sm font-semibold mt-2">
-                  <a href="tel:+31703000503">+31 70 300 05 03</a>
-                </p>
+                <a href="tel:+31703000503" className={phoneClass}>+31 70 300 05 03</a>
               </div>
-
               <div>
-                <h3 className="text-cream text-base font-bold mb-2">Wassenaar</h3>
-                <p className="text-muted text-sm leading-relaxed">
+                <h3 className="font-display text-2xl text-primary">Wassenaar</h3>
+                <p className="mt-2 text-base text-text">
                   Franse Kerkstraat 8<br />
                   2242 BV Wassenaar
                 </p>
-                <p className="text-amber text-sm font-semibold mt-2">
-                  <a href="tel:+31704494062">+31 70 449 40 62</a>
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-cream text-base font-bold mb-2">Openingstijden</h3>
-                <p className="text-muted text-sm leading-relaxed">
-                  Maandag — Vrijdag: 11:00 – 20:00<br />
-                  Zaterdag – Zondag: 12:00 – 20:00
-                </p>
+                <a href="tel:+31704494062" className={phoneClass}>+31 70 449 40 62</a>
               </div>
             </div>
+            <div className="mt-auto rounded-lg bg-board p-6 text-on-board">
+              <h3 className="font-display text-xl">Openingstijden</h3>
+              <p className="mt-2 text-base tabular-nums">
+                Maandag — Vrijdag: 11:00 – 20:00<br />
+                Zaterdag – Zondag: 12:00 – 20:00
+              </p>
+            </div>
           </div>
-
-          {/* Right: Map */}
-          <div className="aspect-[4/3] bg-surface border border-border overflow-hidden">
-            <iframe
-              src="https://www.openstreetmap.org/export/embed.html?bbox=4.36%2C52.09%2C4.40%2C52.11&layer=mapnik"
-              className="w-full h-full border-0 grayscale-[30%]"
-              loading="lazy"
-              title="Toko Menteng locatie"
-            />
-          </div>
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=4.36%2C52.09%2C4.40%2C52.11&layer=mapnik"
+            className="aspect-4/3 w-full rounded-xl border border-border bg-surface"
+            loading="lazy"
+            title="Toko Menteng locatie"
+          />
         </div>
       </div>
     </section>
