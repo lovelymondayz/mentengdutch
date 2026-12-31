@@ -4,11 +4,7 @@
 
 ## Design System
 
-**Palette:** Dark charcoal base (`#0F0F0F`) + amber accent (`#D4A843`) + off-white text (`#F8F4ED`) + muted sage (`#8B9E7C`)
-
-**Typography:** Space Grotesk (geometric, modern)
-
-**Layout philosophy:** Sharp corners, generous whitespace, thin borders, no rounded elements, subtle grain texture overlay
+See [DESIGN.md](DESIGN.md).
 
 ## Stack
 
@@ -32,23 +28,14 @@ docker compose up -d --build
 
 ## Sections
 
-1. **Header** — Minimal dark header, text logo, mobile drawer
-2. **Hero** — Split layout (text left, image right), no overlay
-3. **Banner** — Thin amber announcement bar
-4. **Menu** — Pill tabs + horizontal list-style cards with prices
-5. **About** — Full-height image + text panel
-6. **Catering** — Centered CTA block
-7. **Reviews** — 3-column cards on dark surface
-8. **Location** — Info left, embedded map right
-9. **Videos** — 2-column with play overlays
-10. **Shop** — 4-column product grid
-11. **Footer** — Minimal, dark, no color blocks
-
-## Anti-Plagiarism Notes
-
-This design is **completely distinct** from jakartamunch.com:
-- Different palette (dark vs. light, amber vs. red/lime)
-- Different typography (Space Grotesk vs. Archivo)
-- Different layout (split hero, list menu, sharp corners vs. centered hero, portrait cards, rounded)
-- Different visual treatment (grain overlay, thin borders vs. thick borders, no dividers)
-- Different section arrangement (no marquee, no curved dividers, no centered hero overlay)
+1. **Header**: logo, section links, phone, TikTok. Collapses to a menu below `lg`
+2. **Hero**: greeting, order button (choose Voorburg or Wassenaar), photo
+3. **Banner**: catering prices
+4. **Menu**: the menu board, all three groups in view
+5. **About**: photo and story
+6. **Catering**: two menus side by side, quote by e-mail or phone
+7. **Reviews**: three quotes
+8. **Location**: addresses, opening hours, map
+9. **Videos**: YouTube, loaded on click
+10. **Shop**: products as shelf price tags
+11. **Footer**
